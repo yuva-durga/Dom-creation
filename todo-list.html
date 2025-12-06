@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enhanced Todo List</title>
+    <style>
+        body { font-family: Arial; }
+        .completed { text-decoration: line-through; color: gray; }
+        li { margin: 6px 0; }
+        button { margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Enhanced Todo List</h2>
+
+    <input id="taskInput" placeholder="Enter task">
+    <button id="addBtn">Add Task</button>
+    <br><br>
+
+    <input id="searchInput" placeholder="Search tasks">
+    <ul id="taskList"></ul>
+
+    <script>
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const searchInput = document.getElementById("searchInput");
+        const taskList = document.getElementById("taskList");
+
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function renderTasks(filter = "") {
+            taskList.innerHTML = "";
+            tasks
+                .filter(t => t.text.toLowerCase().includes(filter.toLowerCase()))
+                .forEach(task => {
+                    const li = document.createElement("li");
+                    li.textContent = task.text;
+                    if (task.completed) li.classList.add("completed");
+
+                    const completeBtn = document.createElement("button");
+                    completeBtn.textContent = "Complete";
+                    completeBtn.onclick = function () {
+                        task.completed = !task.completed;
+                        saveTasks();
+                        renderTasks(searchInput.value);
+                    };
+
+                    const removeBtn = document.createElement("button");
+                    removeBtn.textContent = "Remove";
+                    removeBtn.onclick = function () {
+                        tasks = tasks.filter(t => t.id !== task.id);
+                        saveTasks();
+                        renderTasks(searchInput.value);
+                    };
+
+                    li.appendChild(completeBtn);
+                    li.appendChild(removeBtn);
+                    taskList.appendChild(li);
+                });
+        }
+
+        addBtn.onclick = function () {
+            const text = taskInput.value.trim();
+            if (text === "") return;
+
+            const newTask = {
+                id: Date.now(),
+                text,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveTasks();
+            renderTasks(searchInput.value);
+            taskInput.value = "";
+        };
+
+        searchInput.oninput = function () {
+            renderTasks(this.value);
+        };
+
+        renderTasks();
+    </script>
+
+</body>
+</html>

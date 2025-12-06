@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>L0 - Creating and Removing Elements</title>
+</head>
+<body>
+
+    <button id="addBtn">Add Paragraph</button>
+    <button id="removeBtn">Remove Last Paragraph</button>
+
+    <div id="container"></div>
+
+    <script>
+        const addBtn = document.getElementById("addBtn");
+        const removeBtn = document.getElementById("removeBtn");
+        const container = document.getElementById("container");
+
+        addBtn.onclick = function () {
+            const p = document.createElement("p");
+            p.textContent = "This is a new paragraph.";
+            container.appendChild(p);
+        };
+
+        removeBtn.onclick = function () {
+            if (container.lastChild) {
+                container.removeChild(container.lastChild);
+            }
+        };
+    </script>
+</body>
+</html>

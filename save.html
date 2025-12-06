@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App</title>
+</head>
+<body>
+
+    <h2>Notes App</h2>
+
+    <textarea id="noteArea" rows="8" cols="40"></textarea><br><br>
+
+    <button id="saveBtn">Save Notes</button>
+    <button id="loadBtn">Load Notes</button>
+    <button id="clearBtn">Clear Notes</button>
+
+    <script>
+        const noteArea = document.getElementById("noteArea");
+        const saveBtn = document.getElementById("saveBtn");
+        const loadBtn = document.getElementById("loadBtn");
+        const clearBtn = document.getElementById("clearBtn");
+
+        window.onload = function () {
+            const saved = localStorage.getItem("notes");
+            if (saved) noteArea.value = saved;
+        };
+
+        saveBtn.onclick = function () {
+            const text = noteArea.value.trim();
+            if (text !== "") localStorage.setItem("notes", text);
+        };
+
+        loadBtn.onclick = function () {
+            const saved = localStorage.getItem("notes");
+            if (saved) noteArea.value = saved;
+        };
+
+        clearBtn.onclick = function () {
+            localStorage.removeItem("notes");
+            noteArea.value = "";
+        };
+    </script>
+
+</body>
+</html>
